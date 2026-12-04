@@ -1,0 +1,280 @@
+% ======================================================================
+%  UMA – ETSI Informática · Tema Beamer ETSI UMA
+%  beamerthemeETSIUMA.sty v1.3 (2025-12-01)
+%  Author: Karl Thurnhofer Hemsi <karlkhader@uma.es>
+%  License: LPPL 1.3c
+%
+% Copyright 2025 Universidad de Málaga
+%
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License, either version 1.3
+% of this license or (at your option) any later version.
+% The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX
+% version 2008 or later.
+%
+% This work has the LPPL maintenance status `maintained'.
+% 
+% The Current Maintainer of this work is K. Thurnhofer-Hemsi.
+%
+% This work consists of the files main.tex
+% and the style file beamerthemeETSIUMA.sty,
+% as well as the fonts and background images included.
+% ======================================================================
+
+
+\ProvidesPackage{beamerthemeETSIUMA}
+
+\RequirePackage{fontspec}
+\RequirePackage{graphicx}
+\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage{babel}
+
+% \setsansfont{Fira Sans}
+% \setmonofont{Fira Mono}
+
+\definecolor{ETSIblue}{RGB}{0,61,124}
+\setbeamercolor{frametitle}{fg=ETSIblue}
+\setbeamercolor{structure}{fg=ETSIblue}
+
+\setbeamersize{text margin left=1.2cm,text margin right=1.2cm}
+\setbeamertemplate{navigation symbols}{}
+
+% Rutas por defecto (puedes cambiarlas desde el .tex si quieres)
+\newcommand{\portadaFondo}{templates/fondo-portada.jpg}
+\newcommand{\textoFondo}{templates/fondo-texto.jpg}
+\newcommand{\contraportadaFondo}{templates/fondo-contraportada.jpg}
+
+% --- Detección del formato 16:9 ---
+\AtBeginDocument{%
+  % Beamer define \beamer@aspectratio como un número (por ejemplo 169 o 43)
+  \ifdim\beamer@paperwidth=160mm
+    % Entonces es 16:9
+    \renewcommand{\portadaFondo}{templates/fondo-portada-169.jpg}%
+    \renewcommand{\contraportadaFondo}{templates/fondo-contraportada-169.jpg}%
+  \fi
+}
+\makeatother
+
+
+% -------------------------------
+% FUENTES PRINCIPALES
+% -------------------------------
+% Fuente serif principal
+\setmainfont[
+    Path = ./fonts/,        % carpeta donde están los archivos
+    Extension = .otf,
+    UprightFont = *-Regular,
+    BoldFont = *-Bold,
+    ItalicFont = *-Italic,
+    BoldItalicFont = *-BoldItalic,
+    Ligatures = TeX
+]{Malacitana}
+
+% Fuente sans serif
+\setsansfont[
+    Path = ./fonts/,
+    Extension = .otf,
+    UprightFont = *-Sans-Regular,
+    BoldFont = *-Sans-Bold,
+    ItalicFont = *-Sans-Italic,
+    BoldItalicFont = *-Sans-BoldItalic,
+    Ligatures = TeX
+]{Malacitana}
+
+% Variantes Light si quieres usarlas manualmente
+\newfontfamily\MalacitanaLight[
+    Path = ./fonts/,        % carpeta donde están los archivos
+    Extension = .otf,
+    UprightFont = *-Light,
+    BoldFont = *-Bold,
+    ItalicFont = *-LightItalic,
+    BoldItalicFont = *-BoldItalic,
+    Ligatures = TeX
+]{Malacitana}
+
+\newfontfamily\MalacitanaSansLight[
+    Path = ./fonts/,        % carpeta donde están los archivos
+    Extension = .otf,
+    UprightFont = *-Sans-Light,
+    BoldFont = *-Sans-Bold,
+    ItalicFont = *-Sans-LightItalic,
+    BoldItalicFont = *-Sans-BoldItalic,
+    Ligatures = TeX
+]{Malacitana}
+
+% Variantes Light si quieres usarlas manualmente
+% \newfontface\MalacitanaLight{./fonts/Malacitana-Light.otf}
+% \newfontface\MalacitanaLightItalic{./fonts/Malacitana-LightItalic.otf}
+% \newfontface\MalacitanaSansLight{./fonts/Malacitana-Sans-Light.otf}
+% \newfontface\MalacitanaSansLightItalic{./fonts/Malacitana-Sans-LightItalic.otf}
+
+% -------------------------------------------------
+% CONFIGURACIÓN DE BEAMER
+% -------------------------------------------------
+% Aplicar fuente principal a todos los elementos de Beamer
+% Para usar Sans, cambiar por \sffamily
+% Para usar versión Light, cambiar por \MalacitanaLight o \MalacitanaSansLight
+\setbeamerfont{title}{family=\rmfamily}
+\setbeamerfont{frametitle}{family=\rmfamily}
+\setbeamerfont{subtitle}{family=\rmfamily}
+\setbeamerfont{author}{family=\rmfamily}
+\setbeamerfont{institute}{family=\rmfamily}
+\setbeamerfont{date}{family=\rmfamily}
+\setbeamerfont{normal text}{family=\rmfamily}
+
+
+% -------------------------------------------------
+% FOOTLINE: NÚMERO DE PÁGINA
+% -------------------------------------------------
+% Comentar bloque si no se desea incluir
+\makeatletter
+\defbeamertemplate*{footline}{pagenumber}{%
+  \vspace*{0.4cm} % sube el número respecto al borde inferior
+  \begin{beamercolorbox}[wd=\paperwidth,ht=1.2ex,dp=2ex,leftskip=2em,rightskip=2em]{footline}
+    {\color{ETSIblue}\insertsectionhead}%
+    \hfill
+    {\color{ETSIblue}\insertframenumber}%
+  \end{beamercolorbox}
+}
+\makeatother
+
+
+% -------------------------------------------------
+% CONFIGURACIÓN DE ÍNDICE AUTOMÁTICO
+% -------------------------------------------------
+% Según las secciones definidas
+% Comentar bloque si no se desea incluir
+\setbeamertemplate{section in toc}
+{
+  \leavevmode\leftskip=2ex%
+  \llap{\color{ETSIblue}\inserttocsectionnumber. }% <-- añade el número
+  \inserttocsection\par
+}
+
+
+% ------------------------------------------------
+% Entorno portada (sin argumentos)
+% ------------------------------------------------
+\newenvironment{portada}[1][]{%
+   % Fondo de la diapositiva
+  \usebackgroundtemplate{\includegraphics[width=\paperwidth,height=\paperheight]{\portadaFondo}}%
+  % Si se pasa un título, lo usamos
+  \ifstrempty{#1}{%
+    \begin{frame}[plain]%
+  }{%
+    \begin{frame}[plain]{#1}%
+  }%
+}{%
+  \end{frame}%
+  % Restablecer fondo
+  \usebackgroundtemplate{}%
+}
+
+% ------------------------------------------------
+% Entorno diapositiva: acepta título opcional en []
+% Uso: \begin{diapositiva}[Título]{...} NO usar llaves para el título.
+% Si prefieres usar \frametitle dentro, llama \begin{diapositiva} ... \end{diapositiva}
+% ------------------------------------------------
+\newenvironment{diapositiva}[1][]{%
+   % Fondo de la diapositiva
+  \usebackgroundtemplate{\includegraphics[width=\paperwidth,height=\paperheight]{\textoFondo}}%
+  % Si se pasa un título, lo usamos
+  \ifstrempty{#1}{%
+    \begin{frame}%
+  }{%
+    \begin{frame}{#1}%
+  }%
+  % Si se quiere el texto justificado
+  % \justifying
+}{%
+  \end{frame}%
+  % Restablecer fondo
+  \usebackgroundtemplate{}%
+}
+
+% ------------------------------------------------
+% Entorno contraportada (sin texto por defecto)
+% ------------------------------------------------
+\newenvironment{contraportada}[1][]{%
+   % Fondo de la diapositiva
+  \usebackgroundtemplate{\includegraphics[width=\paperwidth,height=\paperheight]{\contraportadaFondo}}%
+  % Si se pasa un título, lo usamos
+  \ifstrempty{#1}{%
+    \begin{frame}[plain]%
+  }{%
+    \begin{frame}[plain]{#1}%
+  }%
+}{%
+  \end{frame}%
+  % Restablecer fondo
+  \usebackgroundtemplate{}%
+}
+
+% ------------------------------------------------
+% Entorno parte
+% ------------------------------------------------
+\newenvironment{parte}[1][]{%
+  % Si no se pasa título, usamos vacío
+  \begin{diapositiva}{}
+  \begin{center}
+    \vspace*{0.1\paperheight} % ajusta verticalmente
+    {\usebeamerfont{title}\color{Turquoise}\Huge #1\par}
+  \end{center}
+}{%
+  \end{diapositiva}
+}
+
+% -------------------------------
+% TITULARES DE PORTADA
+% -------------------------------
+\makeatletter
+% --- parámetros por defecto (4:3) ---
+% Posición vertical: mitad inferior
+\newcommand{\ETSIUMA@titlevspace}{0.45\paperheight}
+% Espacio tras título
+\newcommand{\ETSIUMA@titlesepA}{0.3cm}
+% Espacio tras subtítulo
+\newcommand{\ETSIUMA@titlesepB}{0.5cm}
+% Espacio tras datos autor
+\newcommand{\ETSIUMA@authorsep}{0.1cm}
+% Espacio tras línea horizontal
+\newcommand{\ETSIUMA@rulesep}{0.2cm}
+
+\AtBeginDocument{%
+  % si estamos en 16:9 ajustamos parámetros
+  \ifdim\beamer@paperwidth=160mm\relax
+    \renewcommand{\ETSIUMA@titlevspace}{0.54\paperheight}%
+    \renewcommand{\ETSIUMA@titlesepA}{0.26cm}%
+    \renewcommand{\ETSIUMA@titlesepB}{0.35cm}%
+    \renewcommand{\ETSIUMA@authorsep}{0.05cm}%
+    \renewcommand{\ETSIUMA@rulesep}{0.16cm}%
+  \fi
+
+  % template usando los parámetros
+  \setbeamertemplate{title page}{%
+    \vspace*{\ETSIUMA@titlevspace}%
+    \begin{flushleft}%
+      {\usebeamerfont{title}\color{white}\Large\inserttitle\par}%
+      \vspace{\ETSIUMA@titlesepA}%
+      {\usebeamerfont{subtitle}\color{white}\insertsubtitle\par}%
+      \vspace{\ETSIUMA@titlesepB}%
+      {\color{white}\footnotesize\insertauthor\par}%
+      {\color{white}\footnotesize\insertinstitute\par}%
+      
+      \vspace{\ETSIUMA@authorsep}%
+      {\color{Turquoise}\rule{6cm}{1pt}}%
+      \vspace{\ETSIUMA@rulesep}%
+      
+      {\color{white}\tiny\insertdate\par}%
+    \end{flushleft}%
+  }
+}
+\makeatother
+
+% -------------------------------
+% OTROS AJUSTES
+% -------------------------------
+\setbeamersize{text margin left=1.2cm,text margin right=1.2cm}
+\setbeamertemplate{navigation symbols}{}

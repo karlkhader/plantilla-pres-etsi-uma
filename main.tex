@@ -1,0 +1,81 @@
+% ======================================================================
+%  UMA – ETSI Informática · presentación Beamer
+%  main.tex v1.2 (2025-11-12)
+%  Author: Karl Thurnhofer Hemsi <karlkhader@uma.es>
+%  License: LPPL 1.3c
+%
+% main.tex
+% Copyright 2025 Universidad de Málaga
+%
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License, either version 1.3
+% of this license or (at your option) any later version.
+% The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX
+% version 2008 or later.
+%
+% This work has the LPPL maintenance status `maintained'.
+% 
+% The Current Maintainer of this work is K. Thurnhofer-Hemsi.
+%
+% This work consists of the files main.tex
+% and the style file beamerthemeETSIUMA.sty,
+% as well as the fonts and background images included.
+% ======================================================================
+
+% =====================================================
+%  Ejemplo de uso del tema ETSI UMA en Beamer
+% =====================================================
+\PassOptionsToPackage{spanish}{babel}
+
+\documentclass{beamer} % Formato 4:3
+% \documentclass[aspectratio=169]{beamer} % Formato 16:9
+
+\usetheme{ETSIUMA}
+\usepackage[spanish]{babel}
+
+\title{Título}
+\subtitle{Subtítulo}
+\author{Autor}
+\institute{Escuela Técnica Superior de Ingeniería Informática \\ Universidad de Málaga}
+\date{Málaga, \today}
+
+\begin{document}
+
+% -------------------------------
+% PORTADA
+% -------------------------------
+\begin{portada}
+  \titlepage
+\end{portada}
+
+% -------------------------------
+% DIAPOSITIVAS DE CONTENIDO
+% -------------------------------
+
+\begin{parte}[{\color{ETSIblue}Parte I} \\ Título parte]
+\end{parte}
+
+\begin{diapositiva}[Título de la diapositiva]
+  \begin{itemize}
+    \item Primer punto del contenido.
+    \item Segundo punto del contenido.
+    \item Puedes usar listas, ecuaciones, imágenes, etc.
+  \end{itemize}
+\end{diapositiva}
+
+\begin{diapositiva}[Otra diapositiva de texto]
+  \textbf{Ejemplo de texto:}  
+  Lorem ipsum dolor sit amet, consectetur adipiscing elit.  
+  Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit.
+\end{diapositiva}
+
+% -------------------------------
+% CONTRAPORTADA / CIERRE
+% -------------------------------
+\begin{contraportada}
+  % Deja vacío o añade mensaje final
+\end{contraportada}
+
+\end{document}
